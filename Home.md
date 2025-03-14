@@ -2,6 +2,8 @@ Welcome to the Typc wiki!
 
 This wiki contains everything that didn't fit in the README file.
 
+# About
+
 ## Purpose
 
 Typc was created to address the lack of open-source, command-line-based typing
@@ -16,3 +18,86 @@ The name "Typc" is inspired by an existing Rust typing trainer named Typerr.
 The name was adapted by modifying it slightly and appending a "C" to signify
 that this program is written in C.
 
+# Features
+
+## Randomization
+
+The program scans all files within the `texts` directory and selects one at
+random. The random number generator is seeded with the current time, ensuring a
+different order of text selection each time you run the program.
+
+## CLI
+
+The program has a basic parser with a few arguments. See details in the
+**Usage** section.
+
+## Results page
+
+When you finish a text, a results page shows up, telling you how you did in the
+form of metrics such as WPM, CPM, etc.
+
+### Words per minute
+
+This metric calculates the number of words you would have typed in 1 minute.
+
+### Characters per minute
+
+This shows the number of characters you would have typed per minute.
+
+### Accuracy
+
+Accuracy is determined by the number of correctly typed characters relative to
+the total characters in the text:
+
+$$
+accuracy = \frac{correct\text{ }characters \cdot 100}{total\text{ }characters}
+$$
+
+### Consistency
+
+Consistency measures the proportion of keystrokes made without errors, even if
+the mistakes were later corrected:
+
+$$
+consistency = \frac{(keystrokes - errors) \cdot 100}{keystrokes}
+$$
+
+
+# Installation
+
+As of commit [c3e1972](https://github.com/JoshAU-04/typc/commit/c3e1972ccd9eeaf8c4789952fd0cfc65657d20a4) you can now install the program globally (at least on Linux). This is done with `sudo make install`. A few things to note about this though. It'll install the executable into `/usr/local/bin/typc`, and everything else is installed into `/usr/local/lib/typc`
+
+> [!IMPORTANT]
+>
+> Running from source will require you to run the executable *inside* the
+> directory that you've cloned.
+
+# Usage
+
+## Arguments
+
+### Wrap text with `--wrap`
+
+You can wrap text by launching with the `--wrap` argument. Like so:
+
+```sh
+typc --wrap
+```
+
+> [!NOTE]
+>
+> By default the `--wrap` argument is not enabled.
+
+### Additional debug output using `--debug`
+
+You can enable debug mode with `--debug`. This'll show additional output that
+is relevant for when you're trying to solve an issue. If there's a serious issue,
+[create a ticket](https://github.com/JoshAU-04/typc/issues).
+
+## Adding Texts
+
+Adding new texts is straightforward. Create a new file in the `texts` directory.
+While you can name the file anything, it's best to use descriptive names. For
+example, if the text is a Bible verse, you might name it
+`bible_verse_corinthians_12.txt`. The default texts are similarly named to
+reflect their content.
