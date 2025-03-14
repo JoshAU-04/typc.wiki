@@ -4,6 +4,8 @@ This wiki contains everything that didn't fit in the README file.
 
 # About
 
+This section explains a few details about the program, along with some lore.
+
 ## Purpose
 
 Typc was created to address the lack of open-source, command-line-based typing
@@ -19,6 +21,9 @@ The name was adapted by modifying it slightly and appending a "C" to signify
 that this program is written in C.
 
 # Features
+
+This section explains all the features that the program has. If you just want
+to get the program up and running, see the **Installation** section.
 
 ## Randomization
 
@@ -74,7 +79,11 @@ As of commit [c3e1972](https://github.com/JoshAU-04/typc/commit/c3e1972ccd9eeaf8
 
 # Usage
 
+This section explains how to use the program.
+
 ## Arguments
+
+Key arguments that exist in the limited CLI parser that the program provides.
 
 ### Wrap text with `--wrap`
 
