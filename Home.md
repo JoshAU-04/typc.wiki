@@ -27,9 +27,9 @@ to get the program up and running, see the **Installation** section.
 
 ## Randomization
 
-The program scans all files within the `texts` directory and selects one at
-random. The random number generator is seeded with the current time, ensuring a
-different order of text selection each time you run the program.
+The random number generator is seeded with the current time, ensuring a
+different order of text selection each time you run the program. To ensure
+efficiency - especially with large texts - [Reservoir sampling](https://en.wikipedia.org/wiki/Reservoir_sampling) is used.
 
 ## CLI
 
